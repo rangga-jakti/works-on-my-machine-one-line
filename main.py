@@ -1,20 +1,17 @@
-"""Write the one-line "it works on my machine" excuse for make.fun.
+"""It works on my machine excuse, one line, 135 characters.
 
-Deterministic, standard library only: no network, no files read, no clock.
-Writes exactly one line of 133 characters to <output>/entry.txt with no
-trailing newline.
+Writes the entry line to entry.txt inside MAKEFUN_OUTPUT_DIR
+(or /output when the variable is unset), with no trailing newline.
 """
 
 import os
 from pathlib import Path
 
 LINE = (
-    "It works on my machine, because my machine has the one env var nobody "
-    "documented, set at 3 a.m. during a deploy I no longer remember."
+    "Closing as won't fix: the build trusts an expired 2021 root cert "
+    "cached in my keychain, and prod refusing legacy trust is an ops issue."
 )
 
-# The sealed gate accepts 1 to 200 characters. Fail loudly here rather
-# than shipping a line the gate would refuse.
 if not 1 <= len(LINE) <= 200:
     raise ValueError(f"entry line is {len(LINE)} characters, must be 1-200")
 
